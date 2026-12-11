@@ -9,6 +9,10 @@
 
 The showcase page (`site/index.html`) loads Montserrat from Google Fonts under the same license.
 
+## Kenney Sci-Fi Sounds
+
+The boost sound effect comes from Sci-Fi Sounds 1.0 by Kenney (https://www.kenney.nl), released under Creative Commons Zero (CC0). The license is in [`Assets/Audio/SFX/Kenney-SciFi-Sounds-license.txt`](Assets/Audio/SFX/Kenney-SciFi-Sounds-license.txt).
+
 ## Unity
 
 The browser player in `site/demo` was built with Unity 6000.6.0f1 and includes the Unity runtime, which is covered by the Unity Terms of Service.

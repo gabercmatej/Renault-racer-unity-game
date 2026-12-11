@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Renault Racer — v1</title>
-  <meta name="description" content="A playable Unity Web racing game and unofficial campaign concept: a lap-time giveaway around the electric Renault 5 Turbo 3E. Play in the browser.">
+  <meta name="description" content="The Unity racing game behind a Renault prize competition in Slovenia, as a standalone demo. Play in the browser.">
   <meta property="og:title" content="Renault Racer — v1">
-  <meta property="og:description" content="A playable Unity Web racing game. Unofficial concept, not affiliated with Renault.">
+  <meta property="og:description" content="The Unity racing game behind a Renault prize competition in Slovenia. Play the standalone demo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://renaultracer.netlify.app/">
   <meta property="og:image" content="https://renaultracer.netlify.app/images/gameplay.jpg">
@@ -42,6 +42,8 @@
     }
     h1 span { color: var(--yellow); }
     .context { max-width: 70ch; margin: 14px 0 0; color: var(--muted); font-size: clamp(15px, 1.8vw, 17px); }
+
+    .context a { color: var(--text); }
 
     .notice {
       margin: 0 0 16px; padding: 12px 16px;
@@ -110,8 +112,9 @@
     <header>
       <h1>RENAULT <span>RACER</span></h1>
       <p class="context">
-        A playable Unity Web racing game and campaign concept: an unofficial idea for a lap-time
-        giveaway around the electric Renault 5 Turbo 3E. Race the circuit, set your best lap, beat it.
+        The browser racing game behind a Renault prize competition in Slovenia. This is the standalone
+        demo: race the circuit, set your best lap, beat it. The
+        <a href="https://renault-nagradna-dirka.si/">live competition</a> runs until 31 December 2026.
       </p>
     </header>
 
@@ -124,6 +127,7 @@
     <div class="actions">
       <button type="button" id="fullscreen">Fullscreen</button>
       <a href="demo/" id="fullwindow">Open in full window</a>
+      <a href="watch/">Watch a neural network drive</a>
       <span class="keys">
         <kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> steer ·
         <kbd>↓</kbd> / <kbd>S</kbd> / <kbd>Space</kbd> brake ·
@@ -145,11 +149,11 @@
       <li><strong>Animated car</strong> that follows your steering, with electric motor audio.</li>
       <li><strong>Boost pickups</strong> along the track.</li>
       <li><strong>Touch-ready</strong>: on-screen controls, safe-area layout, rotate-your-phone gate.</li>
-      <li><strong>Cumulative checkpoint timing</strong> against your previous best lap. Personal bests stay in your browser; there is no leaderboard.</li>
+      <li><strong>Cumulative checkpoint timing</strong> against your previous best lap. Personal bests stay in your browser; this demo has no leaderboard.</li>
     </ul>
 
     <footer>
-      The in-game interface is in Slovenian. Unofficial concept: not affiliated with or endorsed by Renault.
+      The in-game interface is in Slovenian. This portfolio demo is not an official Renault product and is not endorsed by Renault.
       Renault and Renault 5 Turbo are trademarks of Renault. Source code:
       <a href="https://github.com/gabercmatej/Renault-racer-unity-game">GitHub</a>.
     </footer>

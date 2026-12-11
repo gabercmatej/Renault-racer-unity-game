@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1310" width="480" height="1310" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>How the neural driver was trained</title><desc>Driving loop, sixty times a second: the simulator produces 19 observations, a 371-weight network turns them into steering, brake and handbrake, and the simulator advances one step. Training loop, once per generation: copy the weights with mirrored noise, drive full laps, score them by time, and move the weights towards the faster copies. Training starts from imitation of a scripted driver.</desc><defs><marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2f4f7"/></marker><marker id="y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffcc00"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a94a3"/></marker></defs>
+<rect x="0" y="0" width="480" height="1310" rx="16" fill="#111317" stroke="#111317" stroke-width="2"/>
+<text x="24" y="40" font-size="19" fill="#ffcc00" font-weight="700" text-anchor="start">DRIVING</text>
+<text x="24" y="67" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">every 1/60 s; weights fixed</text>
+<rect x="24" y="84" width="380" height="98" rx="10" fill="#1a1d23" stroke="#ffcc00" stroke-width="2"/>
+<text x="40" y="115.35" font-size="21" fill="#f2f4f7" font-weight="700" text-anchor="start">Game simulator</text>
+<text x="40" y="142.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">The game's own C# code,</text>
+<text x="40" y="167.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">run headless</text>
+<polyline points="90,184 90,210" fill="none" stroke="#ffcc00" stroke-width="2.5" marker-end="url(#y)"/>
+<rect x="24" y="212" width="380" height="98" rx="10" fill="#1a1d23" stroke="#ffcc00" stroke-width="2"/>
+<text x="40" y="243.35" font-size="21" fill="#f2f4f7" font-weight="700" text-anchor="start">19 observations</text>
+<text x="40" y="270.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">Speed, position, yaw, road</text>
+<text x="40" y="295.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">ahead, boost state</text>
+<polyline points="90,312 90,338" fill="none" stroke="#ffcc00" stroke-width="2.5" marker-end="url(#y)"/>
+<rect x="24" y="340" width="380" height="98" rx="10" fill="#1a1d23" stroke="#ffcc00" stroke-width="2"/>
+<text x="40" y="371.35" font-size="21" fill="#f2f4f7" font-weight="700" text-anchor="start">Neural network</text>
+<text x="40" y="398.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">19 → 16 → 3, tanh,</text>
+<text x="40" y="423.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">371 weights</text>
+<polyline points="90,440 90,466" fill="none" stroke="#ffcc00" stroke-width="2.5" marker-end="url(#y)"/>
+<rect x="24" y="468" width="380" height="98" rx="10" fill="#1a1d23" stroke="#ffcc00" stroke-width="2"/>
+<text x="40" y="511.85" font-size="21" fill="#f2f4f7" font-weight="700" text-anchor="start">Driving actions</text>
+<text x="40" y="538.85" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">Steer, brake, handbrake</text>
+<polyline points="404,517 444,517 444,133 408,133" fill="none" stroke="#ffcc00" stroke-width="2.5" marker-end="url(#y)"/>
+<text x="106" y="590" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">then the next simulation step</text>
+<text x="24" y="660" font-size="19" fill="#6cb6ff" font-weight="700" text-anchor="start">TRAINING</text>
+<text x="24" y="687" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">evolution strategies, offline only</text>
+<rect x="24" y="704" width="380" height="98" rx="10" fill="#1a1d23" stroke="#6cb6ff" stroke-width="2"/>
+<text x="40" y="735.35" font-size="21" fill="#f2f4f7" font-weight="700" text-anchor="start">Warm start</text>
+<text x="40" y="762.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">Imitate 40 laps of a</text>
+<text x="40" y="787.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">scripted driver</text>
+<polyline points="90,804 90,830" fill="none" stroke="#f2f4f7" stroke-width="2.5" marker-end="url(#w)"/>
+<rect x="24" y="832" width="380" height="98" rx="10" fill="#1a1d23" stroke="#6cb6ff" stroke-width="2"/>
+<text x="40" y="863.35" font-size="21" fill="#f2f4f7" font-weight="700" text-anchor="start">24 variants</text>
+<text x="40" y="890.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">Current weights ± noise,</text>
+<text x="40" y="915.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">in mirrored pairs</text>
+<polyline points="90,932 90,958" fill="none" stroke="#f2f4f7" stroke-width="2.5" marker-end="url(#w)"/>
+<rect x="24" y="960" width="380" height="98" rx="10" fill="#1a1d23" stroke="#6cb6ff" stroke-width="2"/>
+<text x="40" y="991.35" font-size="21" fill="#f2f4f7" font-weight="700" text-anchor="start">Drive and score</text>
+<text x="40" y="1018.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">One full lap each; fewer</text>
+<text x="40" y="1043.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">ticks is better</text>
+<polyline points="90,1060 90,1086" fill="none" stroke="#f2f4f7" stroke-width="2.5" marker-end="url(#w)"/>
+<rect x="24" y="1088" width="380" height="98" rx="10" fill="#1a1d23" stroke="#6cb6ff" stroke-width="2"/>
+<text x="40" y="1119.35" font-size="21" fill="#f2f4f7" font-weight="700" text-anchor="start">Update weights</text>
+<text x="40" y="1146.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">Step towards the faster</text>
+<text x="40" y="1171.35" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">variants</text>
+<polyline points="404,1137 444,1137 444,881 408,881" fill="none" stroke="#f2f4f7" stroke-width="2.5" marker-end="url(#w)"/>
+<text x="106" y="1210" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">then the next generation</text>
+<text x="24" y="1260" font-size="18" fill="#f2f4f7" font-weight="600" text-anchor="start">Checked by replay in a local WebGL build</text>
+<text x="24" y="1286" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">of the game: the same 46.816 s</text>
+</svg>

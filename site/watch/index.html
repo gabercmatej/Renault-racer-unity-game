@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A neural network drives Renault Racer</title>
+  <meta name="description" content="Two machine-driven laps of Renault Racer, replayed in the real game: a trained neural network and a direct input search.">
+  <meta property="og:title" content="A neural network drives Renault Racer">
+  <meta property="og:description" content="Two machine-driven laps, replayed in the real game at normal speed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://renaultracer.netlify.app/watch/">
+  <meta property="og:image" content="https://renaultracer.netlify.app/media/neural-driver-lap.jpg">
+  <meta name="theme-color" content="#111317">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #111317; color: #f2f4f7; line-height: 1.6;
+      font-family: Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 500;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+               max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+    main { max-width: 1100px; margin: 0 auto; }
+    a { color: #f2f4f7; }
+    h1 { margin: 28px 0 8px; font-weight: 800; line-height: 1.1; font-size: clamp(30px, 5vw, 48px); text-wrap: balance; }
+    h2 { margin: 40px 0 6px; font-weight: 800; font-size: clamp(20px, 3vw, 26px); }
+    h2 b { color: #ffcc00; font-weight: 800; white-space: nowrap; }
+    p { max-width: 70ch; margin: 0 0 16px; color: #aeb7c2; }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid #2b3039; border-radius: 12px; }
+    video:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    footer { margin: 32px 0 8px; font-size: 14px; color: #aeb7c2; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="../">← Play Renault Racer</a></nav>
+    <h1>A neural network drives the lap</h1>
+    <p>Two machine-driven laps, replayed in the real game at normal speed. Both ran on a local build and never entered the competition. The videos have no sound.</p>
+
+    <h2>Neural network <b>46.816 s</b></h2>
+    <p>A network with 371 weights chooses steering, brake and handbrake 60 times a second.</p>
+    <video controls playsinline preload="none" poster="../media/neural-driver-lap.jpg" aria-label="The neural network's 46.816-second lap">
+      <source src="../media/neural-driver-lap.mp4" type="video/mp4">
+    </video>
+
+    <h2>Direct input search <b>45.449 s</b></h2>
+    <p>For comparison: the fastest lap found so far. No network here, just one fixed sequence of inputs found by search.</p>
+    <video controls playsinline preload="none" poster="../media/input-search-lap.jpg" aria-label="The direct input search's 45.449-second lap">
+      <source src="../media/input-search-lap.mp4" type="video/mp4">
+    </video>
+
+    <footer>How it was trained: <a href="https://github.com/gabercmatej/Renault-racer-unity-game/blob/main/docs/neural-driver.md">The neural driver</a> on GitHub.</footer>
+  </main>
+</body>
+</html>

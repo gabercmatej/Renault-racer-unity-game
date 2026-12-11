@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1330" width="480" height="1330" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Competition architecture</title><desc>The player's browser runs the competition page with the Unity game inside it. Everything in the browser is untrusted. Server-side PHP issues attempt tokens, checks entries and results, caches the leaderboard and stores input recordings. The IMS contest platform keeps entrants and the ranking. Recordings are inspected offline.</desc><defs><marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2f4f7"/></marker><marker id="y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffcc00"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a94a3"/></marker></defs>
+<rect x="0" y="0" width="480" height="1330" rx="16" fill="#111317" stroke="#111317" stroke-width="2"/>
+<text x="24" y="42" font-size="18" fill="#ff7b72" font-weight="700" text-anchor="start">PLAYER'S BROWSER · untrusted</text>
+<rect x="24" y="58" width="432" height="360" rx="10" fill="#1a1d23" stroke="#6cb6ff" stroke-width="2"/>
+<text x="42" y="92" font-size="21" fill="#f2f4f7" font-weight="700" text-anchor="start">Competition page</text>
+<rect x="42" y="108" width="396" height="128" rx="10" fill="#1a1d23" stroke="#ffcc00" stroke-width="2"/>
+<text x="58" y="153.35" font-size="21" fill="#f2f4f7" font-weight="700" text-anchor="start">Unity WebGL game</text>
+<text x="58" y="181.35" font-size="19" fill="#b4bdc8" font-weight="400" text-anchor="start">Plus a private event bridge</text>
+<text x="58" y="207.35" font-size="19" fill="#b4bdc8" font-weight="400" text-anchor="start">and input recorder</text>
+<polyline points="90,236 90,284" fill="none" stroke="#f2f4f7" stroke-width="2.5" marker-end="url(#w)"/>
+<text x="106" y="267" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">race start · finish · abort</text>
+<rect x="42" y="284" width="396" height="116" rx="10" fill="#1a1d23" stroke="#6cb6ff" stroke-width="2"/>
+<text x="58" y="323.35" font-size="21" fill="#f2f4f7" font-weight="700" text-anchor="start">Page script</text>
+<text x="58" y="351.35" font-size="19" fill="#b4bdc8" font-weight="400" text-anchor="start">Attempt, registration, result,</text>
+<text x="58" y="377.35" font-size="19" fill="#b4bdc8" font-weight="400" text-anchor="start">leaderboard refresh</text>
+<polyline points="90,418 90,500" fill="none" stroke="#f2f4f7" stroke-width="2.5" marker-end="url(#w)" marker-start="url(#w)"/>
+<line x1="24" y1="462" x2="456" y2="462" stroke="#ff7b72" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="456" y="450" font-size="18" fill="#ff7b72" font-weight="600" text-anchor="end">trust boundary</text>
+<text x="106" y="488" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">requests and responses</text>
+<rect x="24" y="502" width="432" height="450" rx="10" fill="#111317" stroke="#6cb6ff" stroke-width="2"/>
+<text x="42" y="536" font-size="18" fill="#f2f4f7" font-weight="700" text-anchor="start">COMPETITION HOST · PHP</text>
+<rect x="42" y="552" width="396" height="70" rx="10" fill="#1a1d23" stroke="#6cb6ff" stroke-width="2"/>
+<text x="58" y="581.5" font-size="20" fill="#f2f4f7" font-weight="700" text-anchor="start">Attempt token</text>
+<text x="58" y="608.5" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">One short-lived token, one result</text>
+<rect x="42" y="630" width="396" height="70" rx="10" fill="#1a1d23" stroke="#6cb6ff" stroke-width="2"/>
+<text x="58" y="659.5" font-size="20" fill="#f2f4f7" font-weight="700" text-anchor="start">Entry checks</text>
+<text x="58" y="686.5" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">Phone confirmation, survey</text>
+<rect x="42" y="708" width="396" height="70" rx="10" fill="#1a1d23" stroke="#6cb6ff" stroke-width="2"/>
+<text x="58" y="737.5" font-size="20" fill="#f2f4f7" font-weight="700" text-anchor="start">Result checks</text>
+<text x="58" y="764.5" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">Elapsed time, consistency</text>
+<rect x="42" y="786" width="396" height="70" rx="10" fill="#1a1d23" stroke="#6cb6ff" stroke-width="2"/>
+<text x="58" y="815.5" font-size="20" fill="#f2f4f7" font-weight="700" text-anchor="start">Leaderboard cache</text>
+<text x="58" y="842.5" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">One read for all viewers</text>
+<rect x="42" y="864" width="396" height="70" rx="10" fill="#1a1d23" stroke="#6cb6ff" stroke-width="2"/>
+<text x="58" y="893.5" font-size="20" fill="#f2f4f7" font-weight="700" text-anchor="start">Recording intake</text>
+<text x="58" y="920.5" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">Single-use ticket, checks</text>
+<polyline points="90,952 90,1010" fill="none" stroke="#f2f4f7" stroke-width="2.5" marker-end="url(#w)" marker-start="url(#w)"/>
+<text x="106" y="988" font-size="18" fill="#b4bdc8" font-weight="400" text-anchor="start">forward results · read ranking</text>
+<rect x="24" y="1010" width="432" height="92" rx="10" fill="#1a1d23" stroke="#8a94a3" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="40" y="1050.35" font-size="21" fill="#f2f4f7" font-weight="700" text-anchor="start">IMS contest platform</text>
+<text x="40" y="1078.35" font-size="19" fill="#b4bdc8" font-weight="400" text-anchor="start">Entrants, best times, ranking</text>
+<rect x="24" y="1122" width="432" height="92" rx="10" fill="#1a1d23" stroke="#6cb6ff" stroke-width="2"/>
+<text x="40" y="1162.35" font-size="21" fill="#f2f4f7" font-weight="700" text-anchor="start">Offline viewer</text>
+<text x="40" y="1190.35" font-size="19" fill="#b4bdc8" font-weight="400" text-anchor="start">Private inspection of saved laps</text>
+<rect x="24" y="1237" width="26" height="18" rx="4" fill="#1a1d23" stroke="#ffcc00" stroke-width="2"/>
+<text x="62" y="1252" font-size="17" fill="#b4bdc8" font-weight="400" text-anchor="start">Gameplay source in this repo</text>
+<rect x="24" y="1265" width="26" height="18" rx="4" fill="#1a1d23" stroke="#6cb6ff" stroke-width="2"/>
+<text x="62" y="1280" font-size="17" fill="#b4bdc8" font-weight="400" text-anchor="start">Private components</text>
+<rect x="24" y="1293" width="26" height="18" rx="4" fill="#1a1d23" stroke="#8a94a3" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="62" y="1308" font-size="17" fill="#b4bdc8" font-weight="400" text-anchor="start">Existing contest platform</text>
+</svg>
